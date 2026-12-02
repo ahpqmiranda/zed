@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Compila a versão do fork em modo release e instala lado a lado com o Zed oficial.
+#
+#   ~/.local/bin/zed       -> Zed oficial (estável), intocado
+#   ~/.local/bin/zed-alan  -> esta versão (canal "dev": banco de dados e estado próprios)
+#
+# As configurações (~/.config/zed/settings.json) são as mesmas nos dois.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+stable_link_before="$(readlink "$HOME/.local/bin/zed" || true)"
+
+# O install-linux do projeto compila (script/bundle-linux) e chama script/install.sh,
+# que instala em ~/.local/zed-dev.app — mas também sobrescreve ~/.local/bin/zed.
+./script/install-linux
+
+# Devolve o `zed` ao oficial e expõe a nossa versão como `zed-alan`.
+if [[ -n "$stable_link_before" ]]; then
+  ln -sf "$stable_link_before" "$HOME/.local/bin/zed"
+fi
+ln -sf "$HOME/.local/zed-dev.app/bin/zed" "$HOME/.local/bin/zed-alan"
+
+# Nome distinto no menu de aplicativos.
+desktop="$HOME/.local/share/applications/dev.zed.Zed-Dev.desktop"
+if [[ -f "$desktop" ]]; then
+  sed -i 's/^Name=.*/Name=Zed (Alan)/' "$desktop"
+fi
+
+echo
+echo "Instalado: zed-alan -> $(git describe --tags --always) ($(git rev-parse --abbrev-ref HEAD))"
