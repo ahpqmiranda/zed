@@ -18,10 +18,12 @@ Remotes: `origin` = github.com/ahpqmiranda/zed, `upstream` = zed-industries/zed.
 
 ```sh
 # Iterar numa feature (build debug, abre uma janela nova do Zed)
-cargo run
+# Use script/alan/cargo no lugar de cargo: ele define CC=clang CXX=clang++
+# (o GCC 11 do Pop 22.04 não compila o webrtc-sys)
+script/alan/cargo run
 
 # Só checar se compila (bem mais rápido que build completo)
-cargo check -p <crate>
+script/alan/cargo check -p <crate>
 
 # Instalar a versão do fork para usar no dia a dia, ao lado do oficial
 script/alan/install        # -> comando `zed-alan`, menu "Zed (Alan)"

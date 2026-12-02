@@ -33,4 +33,4 @@ git branch -f main upstream/main
 
 git merge --no-ff "$tag" -m "Sync: merge upstream $tag"
 echo
-echo "Merge de $tag feito. Próximos passos: cargo check; script/alan/install; git push origin alan"
+echo "Merge de $tag feito. Próximos passos: script/alan/cargo check; script/alan/install; git push origin alan"

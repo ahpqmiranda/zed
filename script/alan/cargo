@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# cargo com o compilador C/C++ que o CI do Zed usa no Linux.
+# O GCC 11 do Ubuntu/Pop 22.04 falha ao compilar o webrtc-sys.
+#
+#   script/alan/cargo run                    # abre o Zed em modo debug
+#   script/alan/cargo check -p <crate>       # só verifica um crate
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+export CC="${CC:-clang}" CXX="${CXX:-clang++}"
+exec cargo "$@"
