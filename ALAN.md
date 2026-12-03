@@ -45,6 +45,15 @@ versão quebrar, o trabalho não para. As configurações são compartilhadas
       - Toda feature nova entra atrás de uma configuração (`"enabled": true`) para
         poder desligar sem recompilar.
 
+- [ ] **Painel Remotes**: listar/adicionar/renomear/remover remotes do repo, com GitHub e
+      GitLab (MRs/PRs e pipelines). Base existente: `create_remote`/`remove_remote` em
+      `crates/git/src/repository.rs`; só a criação tem interface (`git_ui/src/branch_picker.rs`).
+- [ ] **MCP que controla a interface**: o Zed expor um servidor MCP (há a base em
+      `crates/context_server/src/listener.rs`) com ferramentas que acionam os painéis
+      (abrir, listar, reiniciar serviço...). Ações destrutivas pedem confirmação.
+      Regra de projeto: cada ação de painel nasce como uma `Action` do GPUI, para o
+      botão e o MCP usarem o mesmo caminho.
+
 ## Aprendendo Rust por este código
 
 O Alan está usando o fork também para aprender Rust num projeto grande. Ao
