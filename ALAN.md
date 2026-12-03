@@ -45,6 +45,9 @@ versão quebrar, o trabalho não para. As configurações são compartilhadas
       - Toda feature nova entra atrás de uma configuração (`"enabled": true`) para
         poder desligar sem recompilar.
 
+      - Requisito de uso real (lazydocker, 12-03): logs legíveis. JSON formatado/recolhível,
+        cores ANSI renderizadas, quebra de linha liga/desliga, filtro por texto, e
+        contêineres sem compose (ex.: MCPs) agrupados à parte com o nome da imagem.
 - [ ] **Painel Remotes**: listar/adicionar/renomear/remover remotes do repo, com GitHub e
       GitLab (MRs/PRs e pipelines). Base existente: `create_remote`/`remove_remote` em
       `crates/git/src/repository.rs`; só a criação tem interface (`git_ui/src/branch_picker.rs`).
